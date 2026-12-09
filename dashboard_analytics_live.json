@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "generated_at": "2026-12-06T07:48:22.761717+00:00",
+    "source": "supabase_production_terabulen",
+    "periode_historis_hari": 61,
+    "total_produk": 32,
+    "total_produk_aktif": 25,
+    "total_orders_web": 0
+  },
+  "top_produk_terlaris": [
+    {
+      "code": "SEMB027",
+      "name": "INDOMIE AB",
+      "code_cat": "MKN",
+      "total_sold": 612,
+      "retail_price": 3000,
+      "wholesale_price": 2700
+    },
+    {
+      "code": "MINUM54",
+      "name": "TEH PUCUK",
+      "code_cat": "MNM",
+      "total_sold": 568,
+      "retail_price": 3000,
+      "wholesale_price": 2750
+    },
+    {
+      "code": "MINUM0207",
+      "name": "LE MINERALE 600ml",
+      "code_cat": "MNM",
+      "total_sold": 449,
+      "retail_price": 2500,
+      "wholesale_price": 2000
+    },
+    {
+      "code": "MAD002",
+      "name": "TEPUNG GATOT KACA",
+      "code_cat": "CAM",
+      "total_sold": 310,
+      "retail_price": 11000,
+      "wholesale_price": 10500
+    },
+    {
+      "code": "AMG001",
+      "name": "MINYAK AMAGO 250 ML",
+      "code_cat": "CAM",
+      "total_sold": 308,
+      "retail_price": 7000,
+      "wholesale_price": 6500
+    },
+    {
+      "code": "OT011",
+      "name": "TANGGO 110GR",
+      "code_cat": "MKN",
+      "total_sold": 300,
+      "retail_price": 5000,
+      "wholesale_price": 4800
+    },
+    {
+      "code": "RKKECER01",
+      "name": "ROKO ECER FILTER",
+      "code_cat": "RKK",
+      "total_sold": 213,
+      "retail_price": 2000,
+      "wholesale_price": 1600
+    },
+    {
+      "code": "MINUM002",
+      "name": "ALE ALE",
+      "code_cat": "MNM",
+      "total_sold": 192,
+      "retail_price": 1000,
+      "wholesale_price": 850
+    },
+    {
+      "code": "MINUM011",
+      "name": "TEH KOTAK",
+      "code_cat": "MNM",
+      "total_sold": 176,
+      "retail_price": 4000,
+      "wholesale_price": 3400
+    },
+    {
+      "code": "SEMB032",
+      "name": "SUKSES ISI 2 GORENG",
+      "code_cat": "MKN",
+      "total_sold": 165,
+      "retail_price": 4000,
+      "wholesale_price": 3800
+    }
+  ],
+  "kontribusi_kategori": [
+    {
+      "code_cat": "RKK",
+      "name_cat": "Rokok",
+      "jumlah_produk": 6,
+      "total_terjual": 660,
+      "total_omset": 8663000
+    },
+    {
+      "code_cat": "MNM",
+      "name_cat": "Minuman & Kopi Sachet",
+      "jumlah_produk": 13,
+      "total_terjual": 2182,
+      "total_omset": 5750500
+    },
+    {
+      "code_cat": "CAM",
+      "name_cat": "Sembako & Kebutuhan Pokok",
+      "jumlah_produk": 2,
+      "total_terjual": 618,
+      "total_omset": 5566000
+    },
+    {
+      "code_cat": "MKN",
+      "name_cat": "Makanan & Mie Instan",
+      "jumlah_produk": 8,
+      "total_terjual": 1498,
+      "total_omset": 4911000
+    },
+    {
+      "code_cat": "DET",
+      "name_cat": "Sabun & Kebutuhan Rumah Tangga",
+      "jumlah_produk": 3,
+      "total_terjual": 153,
+      "total_omset": 466000
+    }
+  ],
+  "low_stock_alerts": [
+    {
+      "code": "MINUM54",
+      "name": "TEH PUCUK",
+      "code_cat": "MNM",
+      "stock": 8,
+      "rata_terjual_per_hari": 9.31,
+      "estimasi_hari_habis": 0.9,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "code": "SEMB027",
+      "name": "INDOMIE AB",
+      "code_cat": "MKN",
+      "stock": 11,
+      "rata_terjual_per_hari": 10.03,
+      "estimasi_hari_habis": 1.1,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "code": "AMG001",
+      "name": "MINYAK AMAGO 250 ML",
+      "code_cat": "CAM",
+      "stock": 15,
+      "rata_terjual_per_hari": 5.05,
+      "estimasi_hari_habis": 3.0,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "code": "RKK013",
+      "name": "MAGNUM BINTANG",
+      "code_cat": "RKK",
+      "stock": 12,
+      "rata_terjual_per_hari": 2.07,
+      "estimasi_hari_habis": 5.8,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "code": "DET001",
+      "name": "EKONOMI 2000",
+      "code_cat": "DET",
+      "stock": 15,
+      "rata_terjual_per_hari": 0.7,
+      "estimasi_hari_habis": 21.4,
+      "status_stok": "Kritis (Segera Restock)"
+    }
+  ]
+}

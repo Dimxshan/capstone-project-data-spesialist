@@ -1,0 +1,241 @@
+text,intent
+"Min, stok Indomie AB masih ada berapa?",produk
+Harga Teh Pucuk kalau beli buat warung berapaan ya?,produk
+Tepung Gatot Kaca ready gak kak hari ini?,produk
+Minyak Amago 250 ml harganya berapa satuannya?,produk
+Apakah ada rokok Magnum Bintang sebungkus?,produk
+"Kak, Le Minerale 600ml tersedia stoknya?",produk
+Berapa harga grosir Tanggo 110gr kalau ambil banyak?,produk
+Ada jual Kopi Kapal Api Special Mix rencengan gak?,produk
+Stok sabun cuci piring Mama Lime 1000 masih aman?,produk
+Bedanya harga eceran sama harga warung buat Indomie Goreng berapa?,produk
+Jarum Coklat ready stok gak min?,produk
+Minuman botol kayak Floridina atau Golda ada yang ready?,produk
+Ekonomi 2000 masih tersedia di toko?,produk
+Cek stok Sukses Isi 2 Goreng dong min,produk
+Kalau beli Teh Gelas atau Ale Ale harga satuannya berapa?,produk
+Ada jual snack Nabati 2000 gak kak?,produk
+Rokok Samsoe Kretek sama Apel D76 ready semua?,produk
+Sierra 220 ml stoknya masih banyak gak buat acara?,produk
+Indomie Rendang sama Indomie AB ready gak?,produk
+Berapa harga Liquid pencuci piring per renceng?,produk
+Okky Jelly masih ada stoknya hari ini?,produk
+Katalog sembako yang tersedia apa aja ya min?,produk
+Apakah minyak goreng kemasan kecil 250ml masih ada?,produk
+Teh Kotak ready berapa pcs sekarang?,produk
+Aquviva 250ml tersedia gak di Grosir Tera Bulen?,produk
+"Min, mau tanya harga eceran Montea sama Teh Rio",produk
+Roko Ecer Filter bisa beli satuan kan?,produk
+Intra Line ready stok gak hari ini?,produk
+Ada jual tepung terigu merek Gatot Kaca?,produk
+Daftar harga minuman sachet di toko ini berapaan?,produk
+"Kak, Indomie AB ready gak stoknya sekarang?",produk
+Berapa harga Teh Pucuk kalau beli eceran?,produk
+Kalau ambil Le Minerale 600ml buat stok warung kena harga berapa min?,produk
+"Cek ketersediaan Tepung Gatot Kaca dong, masih ada?",produk
+Mau tanya harga dan stok Minyak Amago 250 ml hari ini,produk
+Apakah Tanggo 110gr masih tersedia di katalog?,produk
+"Kak, Roko Ecer Filter ready gak stoknya sekarang?",produk
+Berapa harga Ale Ale kalau beli eceran?,produk
+Kalau ambil Teh Kotak buat stok warung kena harga berapa min?,produk
+"Cek ketersediaan Sukses Isi 2 Goreng dong, masih ada?",produk
+Mau tanya harga dan stok Teh Gelas hari ini,produk
+Apakah Magnum Bintang masih tersedia di katalog?,produk
+"Kak, Jarum Coklat ready gak stoknya sekarang?",produk
+Berapa harga Indomie Goreng kalau beli eceran?,produk
+Kalau ambil Apel D76 buat stok warung kena harga berapa min?,produk
+"Cek ketersediaan Nabati 2000 dong, masih ada?",produk
+Mau tanya harga dan stok Golda hari ini,produk
+Apakah Liquid renceng masih tersedia di katalog?,produk
+"Kak, Okky Jelly ready gak stoknya sekarang?",produk
+Berapa harga Kapal Api Special Mix kalau beli eceran?,produk
+Kalau ambil Mama Lime 1000 buat stok warung kena harga berapa min?,produk
+"Cek ketersediaan Samsoe Kretek dong, masih ada?",produk
+Mau tanya harga dan stok Floridina hari ini,produk
+Apakah Indomie Rendang masih tersedia di katalog?,produk
+"Kak, Ekonomi 2000 ready gak stoknya sekarang?",produk
+Berapa harga Indomie AB kalau beli eceran?,produk
+Kalau ambil Teh Pucuk buat stok warung kena harga berapa min?,produk
+"Cek ketersediaan Le Minerale 600ml dong, masih ada?",produk
+Mau tanya harga dan stok Tepung Gatot Kaca hari ini,produk
+Apakah Minyak Amago 250 ml masih tersedia di katalog?,produk
+Min mau pesan Indomie AB 10 pcs sama Teh Pucuk 5 botol,pemesanan
+Saya mau order Tepung Gatot Kaca 3 pcs diantar ke rumah,pemesanan
+Bisa pesan Minyak Amago 250 ml 4 pcs ambil di toko?,pemesanan
+Cara checkout pesanan lewat website ini gimana ya?,pemesanan
+Mau beli Magnum Bintang 2 bungkus dan Jarum Coklat 1 bungkus,pemesanan
+"Tolong buatkan pesanan Sukses Isi 2 Goreng 5 pcs, bayar pakai QRIS",pemesanan
+Saya mau order buat stok warung: Le Minerale 600ml 24 pcs,pemesanan
+Apakah alamat saya di Cibiru masuk radius antar 5 km?,pemesanan
+"Mau pesan Kapal Api Special Mix 2 renceng, ambil langsung ke toko ya",pemesanan
+Gimana cara upload bukti transfer QRIS setelah checkout?,pemesanan
+Saya mau beli Tanggo 110gr 6 pcs sama Nabati 2000 10 pcs,pemesanan
+Tolong proses pesanan saya: Indomie Goreng 15 pcs dan Mama Lime 5 pcs,pemesanan
+Bisa kirim ke daerah Manisi gak min? Mau order sembako,pemesanan
+Mau order Floridina 12 botol sama Golda 6 botol sekarang,pemesanan
+Kalau pilih ambil di toko bayarnya tetap QRIS atau bisa di tempat?,pemesanan
+"Pesan Samsoe Kretek 3 bungkus dong min, kirim ke alamat terdaftar",pemesanan
+Saya mau tambah barang ke pesanan yang barusan di-checkout,pemesanan
+Order Teh Kotak 10 pcs dan Okky Jelly 15 pcs buat besok pagi,pemesanan
+Maksimal jarak pengantaran pesanan berapa kilometer dari toko?,pemesanan
+Mau beli Ekonomi 2000 10 pcs sama Liquid 2 renceng,pemesanan
+"Bukti bayar QRIS sudah saya unggah, tolong segera diproses ya min",pemesanan
+"Saya mau pesan paket belanja warung, lewat chat sini bisa?",pemesanan
+"Tolong catat pesanan: Apel D76 2 bks, Intra Line 2 bks",pemesanan
+Bisa pesan sekarang untuk diambil sore ini di Ruko Raoseun House?,pemesanan
+Mau checkout keranjang belanja tapi bingung pilih metode pengirimannya,pemesanan
+Pesan Teh Gelas 20 pcs dan Ale Ale 20 pcs diantar ke rumah ya,pemesanan
+Apakah ada minimal pembelian untuk layanan antar radius 5 km?,pemesanan
+Saya mau order Indomie Rendang 8 pcs sama Minyak Amago 2 pcs,pemesanan
+Gimana cara tahu pesanan saya sudah diverifikasi pemilik toko?,pemesanan
+"Mau beli Sierra 220 ml 2 dus kecil, bisa langsung diproses?",pemesanan
+"Min, saya mau order Tanggo 110gr sebanyak 5 unit ya",pemesanan
+"Tolong pesankan Roko Ecer Filter 3 pcs, saya ambil di toko nanti",pemesanan
+"Mau beli Ale Ale 10 pcs diantar ke rumah, masuk radius 5 km kan?",pemesanan
+Bisa checkout Teh Kotak sekarang dan bayar lewat QRIS?,pemesanan
+Catat pesanan saya ya kak: Sukses Isi 2 Goreng 4 pcs,pemesanan
+Saya mau pesan Teh Gelas buat kebutuhan warung hari ini,pemesanan
+"Min, saya mau order Magnum Bintang sebanyak 5 unit ya",pemesanan
+"Tolong pesankan Jarum Coklat 3 pcs, saya ambil di toko nanti",pemesanan
+"Mau beli Indomie Goreng 10 pcs diantar ke rumah, masuk radius 5 km kan?",pemesanan
+Bisa checkout Apel D76 sekarang dan bayar lewat QRIS?,pemesanan
+Catat pesanan saya ya kak: Nabati 2000 4 pcs,pemesanan
+Saya mau pesan Golda buat kebutuhan warung hari ini,pemesanan
+"Min, saya mau order Liquid renceng sebanyak 5 unit ya",pemesanan
+"Tolong pesankan Okky Jelly 3 pcs, saya ambil di toko nanti",pemesanan
+"Mau beli Kapal Api Special Mix 10 pcs diantar ke rumah, masuk radius 5 km kan?",pemesanan
+Bisa checkout Mama Lime 1000 sekarang dan bayar lewat QRIS?,pemesanan
+Catat pesanan saya ya kak: Samsoe Kretek 4 pcs,pemesanan
+Saya mau pesan Floridina buat kebutuhan warung hari ini,pemesanan
+"Min, saya mau order Indomie Rendang sebanyak 5 unit ya",pemesanan
+"Tolong pesankan Ekonomi 2000 3 pcs, saya ambil di toko nanti",pemesanan
+"Mau beli Indomie AB 10 pcs diantar ke rumah, masuk radius 5 km kan?",pemesanan
+Bisa checkout Teh Pucuk sekarang dan bayar lewat QRIS?,pemesanan
+Catat pesanan saya ya kak: Le Minerale 600ml 4 pcs,pemesanan
+Saya mau pesan Tepung Gatot Kaca buat kebutuhan warung hari ini,pemesanan
+"Min, saya mau order Minyak Amago 250 ml sebanyak 5 unit ya",pemesanan
+"Tolong pesankan Tanggo 110gr 3 pcs, saya ambil di toko nanti",pemesanan
+"Mau beli Roko Ecer Filter 10 pcs diantar ke rumah, masuk radius 5 km kan?",pemesanan
+Bisa checkout Ale Ale sekarang dan bayar lewat QRIS?,pemesanan
+Catat pesanan saya ya kak: Teh Kotak 4 pcs,pemesanan
+Saya mau pesan Sukses Isi 2 Goreng buat kebutuhan warung hari ini,pemesanan
+Min pesanan saya dari tadi statusnya masih Menunggu Verifikasi terus,keluhan
+Barang yang dikirim barusan kurang 2 pcs Indomie AB-nya kak,keluhan
+Kok pesanan saya belum sampai juga ya padahal jaraknya dekat?,keluhan
+"Saya salah kirim barang nih, pesannya Teh Pucuk yang datang malah Teh Rio",keluhan
+Kemasan Tepung Gatot Kaca yang diterima sobek di bagian bawah,keluhan
+Kenapa saya gagal upload bukti pembayaran QRIS di halaman checkout?,keluhan
+Sudah transfer QRIS dari 30 menit lalu tapi belum dikonfirmasi admin,keluhan
+Minyak Amago yang dikirim bocor sedikit di plastiknya min,keluhan
+Website-nya error pas saya klik tombol tambah ke keranjang,keluhan
+Stok di web tertulis ada tapi pas mau checkout malah gak bisa,keluhan
+Pesanan warung saya salah hitung total harganya kak,keluhan
+"Tolong dicek min, pesanan atas nama saya kok dibatalkan sepihak?",keluhan
+Alamat saya masih di bawah 5 km tapi sistem nolak pengiriman,keluhan
+Rokok yang dikirim beda varian dari yang saya pesan tadi,keluhan
+"Pelayanannya agak lambat hari ini min, pesanan saya belum diproses",keluhan
+Bukti transfer sudah benar tapi status pembayaran ditolak,keluhan
+Jumlah barang yang sampai tidak sesuai dengan struk di website,keluhan
+Kenapa halaman keranjang belanja saya tiba-tiba kosong sendiri?,keluhan
+"Min tolong komplain, minuman botolnya ada yang penyok tutupnya",keluhan
+Saya sudah nunggu di toko tapi pesanan pick-up belum disiapkan,keluhan
+Harga warung gak muncul di akun saya padahal sudah daftar sebagai warung,keluhan
+Koneksi ke pembayaran QRIS-nya bermasalah terus dari tadi,keluhan
+Pesanan kemarin sore ada item Mama Lime yang ketinggalan belum terbawa,keluhan
+"Tolong perbaiki sistem cek radiusnya min, rumah saya padahal deket toko",keluhan
+Saya mau ajukan pengembalian barang karena kemasan rusak saat diantar,keluhan
+Kenapa notifikasi status pesanan saya gak berubah-ubah?,keluhan
+Adminnya slow respon banget pas verifikasi bukti bayar,keluhan
+"Barang yang datang mendekati tanggal kedaluwarsa min, bisa tukar?",keluhan
+Saya tidak bisa login ke akun pembeli saya di website,keluhan
+Tolong tindak lanjuti pesanan saya yang nyangkut sejak pagi,keluhan
+Ada selisih jumlah item antara di keranjang sama di riwayat pesanan,keluhan
+Kecewa banget pesanan saya telat diantar padahal butuh cepat,keluhan
+Gambar QRIS-nya buram di HP saya jadi susah di-scan,keluhan
+"Pesan 10 pcs Tanggo yang datang cuma 8 pcs, tolong dicek",keluhan
+Kenapa tombol checkout tidak bisa diklik padahal semua data sudah diisi?,keluhan
+Bukti bayar gagal terunggah karena ukuran file katanya kebesaran,keluhan
+Pesanan saya salah alamat antar oleh kurir toko,keluhan
+"Komplain min, kopi rencengannya ada yang sobek sachet-nya",keluhan
+Sudah bayar lunas via QRIS tapi di dashboard masih tertulis belum bayar,keluhan
+Sistemnya lemot banget pas buka katalog produk,keluhan
+Saya pesan Indomie Rendang tapi yang dikirim Indomie Goreng semua,keluhan
+"Tolong dibantu min, transaksi saya error pas konfirmasi akhir",keluhan
+Kurirnya gak menghubungi saya waktu sampai depan gang,keluhan
+Barang belanjaan tertukar sama punya pembeli lain kayaknya,keluhan
+Kenapa akun warung saya belum disetujui juga?,keluhan
+"Masalah pembayaran nih min, saldo sudah kepotong tapi order gagal",keluhan
+Stok barang di aplikasi tidak sinkron dengan barang yang dikirim,keluhan
+Saya mau lapor kendala teknis saat unggah foto bukti transfer,keluhan
+Pesanan saya sudah lewat 1 jam belum ada kabar pengiriman,keluhan
+"Tolong cek ulang pesanan saya, ada barang yang salah kirim",keluhan
+Kenapa gak bisa pilih opsi ambil di toko di halaman checkout?,keluhan
+Saya sudah komplain dari tadi belum ada balasan dari pemilik toko,keluhan
+Kemasan kardus snack-nya penyok parah pas diterima,keluhan
+Nominal di QRIS beda sama total belanjaan saya di keranjang,keluhan
+Error terus saat mau mengubah jumlah barang di keranjang,keluhan
+Pesanan saya statusnya selesai padahal barang belum saya terima,keluhan
+Ada item yang hilang dari paket belanjaan saya hari ini,keluhan
+Website error 500 waktu saya buka riwayat transaksi,keluhan
+Tolong bantu selesaikan masalah pesanan saya yang tertunda,keluhan
+Barang yang dikirim tidak lengkap sesuai daftar order,keluhan
+Halo selamat pagi admin Grosir Tera Bulen,lainnya
+"Assalamualaikum min, toko hari ini buka jam berapa sampai jam berapa?",lainnya
+Alamat lengkap toko Grosir Tera Bulen di sebelah mana ya?,lainnya
+Apakah hari Minggu dan tanggal merah toko tetap buka?,lainnya
+Terima kasih banyak min atas bantuannya,lainnya
+"Halo kak, mau tanya-tanya dulu boleh ya",lainnya
+Patokan toko dari Jalan Manisi Pasir Biru sebelah mananya?,lainnya
+Apakah di sini menerima pendaftaran pelanggan akun warung?,lainnya
+"Selamat siang, semoga laris terus jualannya",lainnya
+Nomor WhatsApp pemilik toko yang bisa dihubungi berapa ya?,lainnya
+Bisa minta tolong kerjakan tugas matematika saya gak?,lainnya
+Siapa presiden Indonesia saat ini?,lainnya
+Resep cara bikin nasi goreng spesial gimana ya?,lainnya
+Prediksi cuaca kota Bandung hari ini hujan atau cerah?,lainnya
+Bisa bantu buatkan kode program Python untuk skripsi saya?,lainnya
+Info lowongan kerja terbaru di daerah Bandung dong min,lainnya
+Skor pertandingan sepak bola semalam berapa ya?,lainnya
+Tolong ceritakan dongeng sebelum tidur dong,lainnya
+Apakah toko ini menjual pulsa listrik dan token PLN?,lainnya
+Bisa pinjam uang atau kredit bon dulu gak di sini?,lainnya
+Jual tiket kereta api atau pesawat gak kak?,lainnya
+Berapa harga emas antam hari ini?,lainnya
+Rekomendasi tempat wisata di Lembang yang bagus di mana ya?,lainnya
+Bisa servis HP atau laptop rusak gak di toko ini?,lainnya
+Apa arti dari mimpi melihat air laut?,lainnya
+Tolong terjemahkan kalimat ini ke bahasa Inggris,lainnya
+Apakah di sini jual sparepart motor dan oli?,lainnya
+Bisa tawar-menawar harga gak kalau beli cuma satu?,lainnya
+Siapa pemenang lomba lari maraton kemarin?,lainnya
+Bagaimana cara merawat kucing anggora yang sakit?,lainnya
+"Halo min, tes chat masuk gak?",lainnya
+"Oke siap kak, makasih infonya ya",lainnya
+Selamat sore Grosir Tera Bulen,lainnya
+Toko ini sudah berdiri berapa tahun ya?,lainnya
+Apakah ada cabang Grosir Tera Bulen di tempat lain?,lainnya
+Bisa bayar pakai kartu kredit atau paylater gak?,lainnya
+Tolong kasih rekomendasi film action terbaik tahun ini,lainnya
+Cara mengatasi sakit gigi secara alami gimana ya?,lainnya
+Jual baju anak dan perlengkapan sekolah gak min?,lainnya
+Apakah melayani pengiriman ke luar kota Bandung?,lainnya
+"Hai bot, kamu dibuat pakai teknologi AI apa?",lainnya
+Cek ombak dulu min,lainnya
+"Permisi, mau tanya lokasi Ruko Raoseun House",lainnya
+Baik terima kasih banyak atas penjelasannya,lainnya
+Bisa bantu hitung cicilan KPR rumah gak?,lainnya
+Jual obat-obatan resep dokter gak di sini?,lainnya
+Kapan jadwal libur nasional bulan depan?,lainnya
+Tolong buatkan pantun jenaka dong,lainnya
+Apakah ada parkir mobil yang luas di depan toko?,lainnya
+"Saya cuma mau menyapa saja, selamat beraktivitas",lainnya
+Bisa top up saldo game online gak di kasir?,lainnya
+Jual bahan bangunan seperti semen dan cat gak?,lainnya
+Bagaimana cara membuat akun media sosial baru?,lainnya
+Siapa penemu bola lampu pijar?,lainnya
+Apakah toko buka 24 jam nonstop?,lainnya
+Salam kenal dari pelanggan baru di daerah Cibiru,lainnya
+"Mantap, sangat membantu sekali informasinya",lainnya
+Jual buah-buahan segar dan daging sapi gak?,lainnya
+Tolong beri saran investasi saham yang menguntungkan,lainnya
+"Sampai jumpa lagi min, terima kasih",lainnya

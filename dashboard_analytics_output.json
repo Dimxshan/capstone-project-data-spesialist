@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "umkm": "Grosir Tera Bulen",
+    "periode_analisis": "2026-10-01 s.d. 2026-11-30",
+    "total_produk_aktif": 32,
+    "total_transaksi": 562,
+    "total_omset_keseluruhan": 23755450
+  },
+  "top_produk_terlaris": [
+    {
+      "kode_item": "SEMB027",
+      "nama_item": "INDOMIE AB",
+      "kategori": "Makanan & Mie Instan",
+      "total_terjual_historis": 612,
+      "total_omset_historis": 1697700
+    },
+    {
+      "kode_item": "MINUM54",
+      "nama_item": "TEH PUCUK",
+      "kategori": "Minuman & Kopi Sachet",
+      "total_terjual_historis": 568,
+      "total_omset_historis": 1597500
+    },
+    {
+      "kode_item": "MINUM0207",
+      "nama_item": "LE MINERALE 600ml",
+      "kategori": "Minuman & Kopi Sachet",
+      "total_terjual_historis": 449,
+      "total_omset_historis": 933000
+    },
+    {
+      "kode_item": "MAD002",
+      "nama_item": "TEPUNG GATOT KACA",
+      "kategori": "Sembako & Kebutuhan Pokok",
+      "total_terjual_historis": 310,
+      "total_omset_historis": 3255500
+    },
+    {
+      "kode_item": "AMG001",
+      "nama_item": "MINYAK AMAGO 250 ML",
+      "kategori": "Sembako & Kebutuhan Pokok",
+      "total_terjual_historis": 308,
+      "total_omset_historis": 2002000
+    }
+  ],
+  "kontribusi_kategori": [
+    {
+      "kategori": "Rokok",
+      "total_unit": 660,
+      "total_omset": 8196600
+    },
+    {
+      "kategori": "Sembako & Kebutuhan Pokok",
+      "total_unit": 618,
+      "total_omset": 5319000
+    },
+    {
+      "kategori": "Minuman & Kopi Sachet",
+      "total_unit": 2182,
+      "total_omset": 5216500
+    },
+    {
+      "kategori": "Makanan & Mie Instan",
+      "total_unit": 1498,
+      "total_omset": 4587950
+    },
+    {
+      "kategori": "Sabun & Kebutuhan Rumah Tangga",
+      "total_unit": 153,
+      "total_omset": 435400
+    }
+  ],
+  "perbandingan_segmen": [
+    {
+      "tipe_pembeli": "Eceran",
+      "jumlah_transaksi": 246,
+      "total_pendapatan": 4163000,
+      "persentase_omset": 17.52
+    },
+    {
+      "tipe_pembeli": "Warung",
+      "jumlah_transaksi": 316,
+      "total_pendapatan": 19592450,
+      "persentase_omset": 82.48
+    }
+  ],
+  "low_stock_alerts": [
+    {
+      "kode_item": "MINUM54",
+      "nama_item": "TEH PUCUK",
+      "stok_tersedia": 8,
+      "satuan": "PCS",
+      "estimasi_hari_habis": 0.9,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "kode_item": "SEMB027",
+      "nama_item": "INDOMIE AB",
+      "stok_tersedia": 11,
+      "satuan": "PCS",
+      "estimasi_hari_habis": 1.1,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "kode_item": "AMG001",
+      "nama_item": "MINYAK AMAGO 250 ML",
+      "stok_tersedia": 15,
+      "satuan": "PCS",
+      "estimasi_hari_habis": 3.0,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "kode_item": "RKK013",
+      "nama_item": "MAGNUM BINTANG",
+      "stok_tersedia": 12,
+      "satuan": "BKS",
+      "estimasi_hari_habis": 5.8,
+      "status_stok": "Kritis (Segera Restock)"
+    },
+    {
+      "kode_item": "DET001",
+      "nama_item": "EKONOMI 2000",
+      "stok_tersedia": 15,
+      "satuan": "PCS",
+      "estimasi_hari_habis": 21.4,
+      "status_stok": "Kritis (Segera Restock)"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "kode_item": "SEMB027",
+    "nama_item": "INDOMIE AB",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 3000,
+    "harga_warung": 2700,
+    "stok_tersedia": 11
+  },
+  {
+    "kode_item": "MINUM54",
+    "nama_item": "TEH PUCUK",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 3000,
+    "harga_warung": 2750,
+    "stok_tersedia": 8
+  },
+  {
+    "kode_item": "MINUM0207",
+    "nama_item": "LE MINERALE 600ml",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 2500,
+    "harga_warung": 2000,
+    "stok_tersedia": 117
+  },
+  {
+    "kode_item": "MAD002",
+    "nama_item": "TEPUNG GATOT KACA",
+    "kode_jenis": "CAM",
+    "kategori": "Sembako & Kebutuhan Pokok",
+    "satuan": "PCS",
+    "harga_eceran": 11000,
+    "harga_warung": 10500,
+    "stok_tersedia": 39
+  },
+  {
+    "kode_item": "AMG001",
+    "nama_item": "MINYAK AMAGO 250 ML",
+    "kode_jenis": "CAM",
+    "kategori": "Sembako & Kebutuhan Pokok",
+    "satuan": "PCS",
+    "harga_eceran": 7000,
+    "harga_warung": 6500,
+    "stok_tersedia": 15
+  },
+  {
+    "kode_item": "OT011",
+    "nama_item": "TANGGO 110GR",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 5000,
+    "harga_warung": 4800,
+    "stok_tersedia": 96
+  },
+  {
+    "kode_item": "RKKECER01",
+    "nama_item": "ROKO ECER FILTER",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "PCS",
+    "harga_eceran": 2000,
+    "harga_warung": 1600,
+    "stok_tersedia": 85
+  },
+  {
+    "kode_item": "MINUM002",
+    "nama_item": "ALE ALE",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 850,
+    "stok_tersedia": 45
+  },
+  {
+    "kode_item": "MINUM011",
+    "nama_item": "TEH KOTAK",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 4000,
+    "harga_warung": 3400,
+    "stok_tersedia": 107
+  },
+  {
+    "kode_item": "SEMB032",
+    "nama_item": "SUKSES ISI 2 GORENG",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 4000,
+    "harga_warung": 3800,
+    "stok_tersedia": 111
+  },
+  {
+    "kode_item": "ABC007",
+    "nama_item": "TEH GELAS",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 950,
+    "stok_tersedia": 99
+  },
+  {
+    "kode_item": "JJN001",
+    "nama_item": "ECER 1000",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 950,
+    "stok_tersedia": 99
+  },
+  {
+    "kode_item": "RKK013",
+    "nama_item": "MAGNUM BINTANG",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "BKS",
+    "harga_eceran": 25000,
+    "harga_warung": 23500,
+    "stok_tersedia": 12
+  },
+  {
+    "kode_item": "MINUM001",
+    "nama_item": "TEH RIO",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 850,
+    "stok_tersedia": 48
+  },
+  {
+    "kode_item": "MNM000114",
+    "nama_item": "SIERRA 220 ML",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 800,
+    "stok_tersedia": 27
+  },
+  {
+    "kode_item": "MINUM003",
+    "nama_item": "MONTEA",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 950,
+    "stok_tersedia": 46
+  },
+  {
+    "kode_item": "RKK0002",
+    "nama_item": "JARUM COKLAT",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "BKS",
+    "harga_eceran": 17500,
+    "harga_warung": 16500,
+    "stok_tersedia": 77
+  },
+  {
+    "kode_item": "SEMB007",
+    "nama_item": "INDOMIE GORENG",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 3500,
+    "harga_warung": 3100,
+    "stok_tersedia": 26
+  },
+  {
+    "kode_item": "JJN003",
+    "nama_item": "ECER 2000",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 2000,
+    "harga_warung": 1900,
+    "stok_tersedia": 112
+  },
+  {
+    "kode_item": "RKK00290",
+    "nama_item": "APEL D76",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "BKS",
+    "harga_eceran": 15500,
+    "harga_warung": 14500,
+    "stok_tersedia": 54
+  },
+  {
+    "kode_item": "RKK06630",
+    "nama_item": "INTRA LINE",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "BKS",
+    "harga_eceran": 10500,
+    "harga_warung": 10000,
+    "stok_tersedia": 62
+  },
+  {
+    "kode_item": "SNACK015",
+    "nama_item": "NABATI 2000",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 2000,
+    "harga_warung": 1800,
+    "stok_tersedia": 26
+  },
+  {
+    "kode_item": "AQV003",
+    "nama_item": "AQUVIVA 250ML",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 800,
+    "stok_tersedia": 88
+  },
+  {
+    "kode_item": "MINUM030",
+    "nama_item": "GOLDA",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 4000,
+    "harga_warung": 3600,
+    "stok_tersedia": 84
+  },
+  {
+    "kode_item": "DET016",
+    "nama_item": "LIQUID",
+    "kode_jenis": "DET",
+    "kategori": "Sabun & Kebutuhan Rumah Tangga",
+    "satuan": "RCG",
+    "harga_eceran": 5500,
+    "harga_warung": 5000,
+    "stok_tersedia": 45
+  },
+  {
+    "kode_item": "MINUM050",
+    "nama_item": "OKKY JELLY",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 950,
+    "stok_tersedia": 57
+  },
+  {
+    "kode_item": "FB001",
+    "nama_item": "KAPAL API SPECIAL MIX",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "RCG",
+    "harga_eceran": 18000,
+    "harga_warung": 17500,
+    "stok_tersedia": 100
+  },
+  {
+    "kode_item": "DET007",
+    "nama_item": "MAMA LIME 1000",
+    "kode_jenis": "DET",
+    "kategori": "Sabun & Kebutuhan Rumah Tangga",
+    "satuan": "PCS",
+    "harga_eceran": 1000,
+    "harga_warung": 800,
+    "stok_tersedia": 82
+  },
+  {
+    "kode_item": "RKK023",
+    "nama_item": "SAMSOE KRETEK",
+    "kode_jenis": "RKK",
+    "kategori": "Rokok",
+    "satuan": "BKS",
+    "harga_eceran": 21000,
+    "harga_warung": 20000,
+    "stok_tersedia": 46
+  },
+  {
+    "kode_item": "MINUM020",
+    "nama_item": "FLORIDINA",
+    "kode_jenis": "MNM",
+    "kategori": "Minuman & Kopi Sachet",
+    "satuan": "PCS",
+    "harga_eceran": 3000,
+    "harga_warung": 2750,
+    "stok_tersedia": 113
+  },
+  {
+    "kode_item": "SEMB008",
+    "nama_item": "INDOMIE RENDANG",
+    "kode_jenis": "MKN",
+    "kategori": "Makanan & Mie Instan",
+    "satuan": "PCS",
+    "harga_eceran": 3500,
+    "harga_warung": 3100,
+    "stok_tersedia": 73
+  },
+  {
+    "kode_item": "DET001",
+    "nama_item": "EKONOMI 2000",
+    "kode_jenis": "DET",
+    "kategori": "Sabun & Kebutuhan Rumah Tangga",
+    "satuan": "PCS",
+    "harga_eceran": 2000,
+    "harga_warung": 1800,
+    "stok_tersedia": 15
+  }
+]
