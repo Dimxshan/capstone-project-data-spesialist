@@ -1,5 +1,7 @@
 import os
+from pathlib import Path
 from urllib.parse import quote_plus
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -8,71 +10,137 @@ from sqlalchemy import create_engine, text
 
 load_dotenv()
 
+BASE_DIR = Path(__file__).resolve().parent
+FALLBACK_CSV_PATH = BASE_DIR / "katalog_produk_terabulen.csv"
+
+# Konstanta aturan bisnis Grosir Tera Bulen (JANGAN UBAH)
+PERIODE_HISTORIS_HARI = 61.0
+AMBANG_STOK_KRITIS = 20
+AMBANG_HARI_HABIS_KRITIS = 7
+KETENGAN_ITEM_CODES = {"JJN001", "JJN003", "RKKECER01"}
+KETENGAN_ITEM_NAMES = {"ECER 1000", "ECER 2000", "ROKO ECER FILTER"}
+
 st.set_page_config(
     page_title="Dashboard Bisnis — Grosir Tera Bulen",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
-# === CUSTOM CSS UNTUK KARTU KPI & TIPOGRAFI ===
-st.markdown(
+
+def is_embed_mode() -> bool:
+    """Deteksi mode embed (?embed=true) melalui st.query_params."""
+    embed_val = str(st.query_params.get("embed", "")).strip().lower()
+    return embed_val in {"true", "1", "yes"}
+
+
+EMBED_MODE = is_embed_mode()
+
+# === CUSTOM CSS UNTUK KARTU KPI, TIPOGRAFI, RESPONSIVITAS & MODE EMBED ===
+container_padding = (
+    "padding-top: 0.75rem; padding-bottom: 1rem; padding-left: 1.25rem; padding-right: 1.25rem;"
+    if EMBED_MODE
+    else "padding-top: 1.5rem; padding-bottom: 2rem;"
+)
+embed_chrome_css = (
     """
-    <style>
-        .block-container {
-            padding-top: 1.5rem;
-            padding-bottom: 2rem;
+        header[data-testid="stHeader"] {
+            background: transparent;
+            height: 2.25rem;
         }
-        div[data-testid="stMetric"] {
+        footer {
+            display: none;
+        }
+    """
+    if EMBED_MODE
+    else ""
+)
+
+st.html(
+    f"""
+    <style>
+        .block-container {{
+            {container_padding}
+        }}
+        {embed_chrome_css}
+        div[data-testid="stMetric"] {{
             background-color: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(148, 163, 184, 0.2);
             border-left: 4px solid #38bdf8;
             border-radius: 10px;
             padding: 14px 18px;
-        }
-        div[data-testid="stMetricLabel"] {
+        }}
+        div[data-testid="stMetricLabel"] {{
             font-size: 0.85rem;
             opacity: 0.85;
-        }
-        div[data-testid="stMetricValue"] {
+        }}
+        div[data-testid="stMetricValue"] {{
             font-size: 1.75rem;
             font-weight: 700;
-        }
-        .stTabs [data-baseweb="tab-list"] {
+        }}
+        .stTabs [data-baseweb="tab-list"] {{
             gap: 8px;
-        }
-        .stTabs [data-baseweb="tab"] {
+            flex-wrap: wrap;
+        }}
+        .stTabs [data-baseweb="tab"] {{
             padding: 8px 18px;
             border-radius: 8px 8px 0 0;
             font-weight: 600;
-        }
+        }}
+        @media (max-width: 768px) {{
+            .block-container {{
+                padding-top: 0.5rem;
+                padding-bottom: 1rem;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }}
+            div[data-testid="stMetric"] {{
+                padding: 10px 12px;
+            }}
+            div[data-testid="stMetricValue"] {{
+                font-size: 1.35rem;
+            }}
+        }}
     </style>
-    """,
-    unsafe_allow_html=True,
+    """
 )
 
 
-def get_secret_or_env(key: str, default: str = "") -> str:
-    val = os.getenv(key)
-    if val:
-        return val
+def get_config(key: str, default: str = "") -> str:
+    """Ambil konfigurasi dari os.getenv terlebih dahulu, lalu fallback ke st.secrets."""
+    env_val = os.getenv(key)
+    if env_val is not None and env_val.strip() != "":
+        return env_val.strip()
     try:
-        return str(st.secrets.get(key, default))
+        if key in st.secrets:
+            secret_val = st.secrets[key]
+            if secret_val is not None and str(secret_val).strip() != "":
+                return str(secret_val).strip()
     except Exception:
-        return default
+        pass
+    return default
 
 
 def get_supabase_engine():
-    user = get_secret_or_env("SUPABASE_DB_USER", "postgres.vwxuqwyrvpwtwgpryfrp")
-    raw_pass = get_secret_or_env("SUPABASE_DB_PASSWORD", "")
-    host = get_secret_or_env("SUPABASE_DB_HOST", "aws-1-ap-southeast-1.pooler.supabase.com")
-    port = get_secret_or_env("SUPABASE_DB_PORT", "5432")
-    dbname = get_secret_or_env("SUPABASE_DB_NAME", "postgres")
-    if not raw_pass:
+    """Buat SQLAlchemy engine ke Supabase Session Pooler menggunakan driver psycopg."""
+    user = get_config("SUPABASE_DB_USER")
+    raw_pass = get_config("SUPABASE_DB_PASSWORD")
+    host = get_config("SUPABASE_DB_HOST")
+    port = get_config("SUPABASE_DB_PORT", "5432")
+    dbname = get_config("SUPABASE_DB_NAME", "postgres")
+
+    if not user or not raw_pass or not host:
         return None
+    if raw_pass.startswith("<") or user.startswith("<") or host.startswith("<"):
+        return None
+
     password = quote_plus(raw_pass)
     uri = f"postgresql+psycopg://{user}:{password}@{host}:{port}/{dbname}?sslmode=require"
-    return create_engine(uri, pool_pre_ping=True)
+    return create_engine(
+        uri,
+        pool_pre_ping=True,
+        connect_args={"connect_timeout": 10},
+    )
 
 
 def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
@@ -93,7 +161,13 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
     if "name_cat" not in df.columns:
         df["name_cat"] = df["code_cat"]
     if "is_active" not in df.columns:
-        df["is_active"] = True
+        # Pertahankan pemisahan 3 item kasir ketengan pada mode fallback CSV/JSON
+        is_ketengan = df["code"].astype(str).str.upper().isin(KETENGAN_ITEM_CODES) | (
+            df["name"].astype(str).str.upper().isin(KETENGAN_ITEM_NAMES)
+        )
+        df["is_active"] = ~is_ketengan
+    else:
+        df["is_active"] = df["is_active"].astype(bool)
     if "total_sold" not in df.columns:
         df["total_sold"] = df["ipos_sold_total"]
     return df
@@ -102,7 +176,7 @@ def normalize_columns(df: pd.DataFrame) -> pd.DataFrame:
 def enrich_business_metrics(df: pd.DataFrame) -> pd.DataFrame:
     """Aturan bisnis Grosir Tera Bulen (periode primer IPOS 4.0 = 61 hari)."""
     df = normalize_columns(df.copy())
-    df["rata_terjual_per_hari"] = (df["ipos_sold_total"] / 61.0).round(2)
+    df["rata_terjual_per_hari"] = (df["ipos_sold_total"] / PERIODE_HISTORIS_HARI).round(2)
     df["estimasi_hari_habis"] = df.apply(
         lambda r: round(r["stock"] / r["rata_terjual_per_hari"], 1)
         if r["rata_terjual_per_hari"] > 0
@@ -111,10 +185,11 @@ def enrich_business_metrics(df: pd.DataFrame) -> pd.DataFrame:
     )
     df["status_stok"] = df.apply(
         lambda r: "Kritis (Segera Restock)"
-        if (r["stock"] <= 20 or r["estimasi_hari_habis"] <= 7)
+        if (r["stock"] <= AMBANG_STOK_KRITIS or r["estimasi_hari_habis"] <= AMBANG_HARI_HABIS_KRITIS)
         else "Aman",
         axis=1,
     )
+    df["harga_valid"] = df["wholesale_price"] <= df["retail_price"]
     df["estimasi_omset_eceran"] = df["total_sold"] * df["retail_price"]
     df["estimasi_omset_warung"] = df["total_sold"] * df["wholesale_price"]
     df["selisih_harga_warung"] = df["retail_price"] - df["wholesale_price"]
@@ -128,28 +203,38 @@ def format_rupiah(angka: float) -> str:
     return f"Rp {int(round(angka)):,}".replace(",", ".")
 
 
-@st.cache_data(ttl=60)
-def load_from_supabase():
+@st.cache_data(ttl=300, show_spinner="Memuat data live dari Supabase...")
+def load_from_supabase() -> tuple[pd.DataFrame, int]:
     engine = get_supabase_engine()
     if engine is None:
-        raise ValueError("SUPABASE_DB_PASSWORD belum diisi di file .env.")
-    with engine.connect() as conn:
-        df_cat = pd.read_sql(text("SELECT id, code, name FROM categories"), conn)
-        df_prod = pd.read_sql(text("SELECT * FROM products ORDER BY id"), conn)
-        df_top = pd.read_sql(
-            text("""
-                SELECT product_id, SUM(sold_qty)::int AS total_sold
-                FROM v_top_products
-                GROUP BY product_id
-            """),
-            conn,
-        )
-        total_orders = conn.execute(text("SELECT COUNT(*) FROM orders")).scalar()
+        raise RuntimeError("Kredensial Supabase belum lengkap atau masih menggunakan placeholder.")
+    try:
+        with engine.connect() as conn:
+            df_cat = pd.read_sql(text("SELECT id, code, name FROM categories"), conn)
+            df_prod = pd.read_sql(text("SELECT * FROM products ORDER BY id"), conn)
+            df_top = pd.read_sql(
+                text(
+                    """
+                    SELECT product_id, SUM(sold_qty)::int AS total_sold
+                    FROM v_top_products
+                    GROUP BY product_id
+                    """
+                ),
+                conn,
+            )
+            total_orders = conn.execute(text("SELECT COUNT(*) FROM orders")).scalar() or 0
+    finally:
+        engine.dispose()
 
     df = df_prod.merge(df_cat, left_on="category_id", right_on="id", suffixes=("", "_cat"))
     df = df.merge(df_top, left_on="id", right_on="product_id", how="left")
     df["total_sold"] = df["total_sold"].fillna(df["ipos_sold_total"]).astype(int)
     return enrich_business_metrics(df), int(total_orders)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_local_csv(csv_path: str) -> pd.DataFrame:
+    return enrich_business_metrics(pd.read_csv(csv_path))
 
 
 # === SIDEBAR: SUMBER DATA & FILTER ===
@@ -164,39 +249,67 @@ sumber_data = st.sidebar.radio(
 
 total_orders_web = 0
 df_raw = None
+fallback_warning = None
 
 if sumber_data == "Live Database (Supabase)":
     try:
         df_raw, total_orders_web = load_from_supabase()
         st.sidebar.success("Terhubung ke Supabase (`terabulen`)")
-        if st.sidebar.button("🔄 Refresh Data Live", use_container_width=True):
-            st.cache_data.clear()
-            st.rerun()
-    except Exception as e:
-        st.sidebar.error(f"Gagal konek Supabase: {e}")
-        if os.path.exists("katalog_produk_terabulen.csv"):
-            st.sidebar.info("Fallback ke `katalog_produk_terabulen.csv` lokal.")
-            df_raw = enrich_business_metrics(pd.read_csv("katalog_produk_terabulen.csv"))
+        st.sidebar.caption("Cache query aktif selama 5 menit.")
+    except Exception:
+        st.sidebar.warning("Mode fallback: data CSV lokal")
+        if FALLBACK_CSV_PATH.exists():
+            df_raw = load_local_csv(str(FALLBACK_CSV_PATH))
+            fallback_warning = (
+                "Koneksi ke database live Supabase sedang tidak tersedia, timeout, atau "
+                "kredensial belum dikonfigurasi. Dasbor otomatis menampilkan data lokal "
+                "`katalog_produk_terabulen.csv` agar tetap dapat digunakan."
+            )
+        else:
+            fallback_warning = (
+                "Koneksi ke database live Supabase gagal dan file cadangan "
+                "`katalog_produk_terabulen.csv` tidak ditemukan."
+            )
+
+    if st.sidebar.button(
+        "Refresh Data Live",
+        icon=":material/refresh:",
+        width="stretch",
+    ):
+        st.cache_data.clear()
+        st.rerun()
 else:
     uploaded = st.sidebar.file_uploader(
         "Unggah file katalog (.csv / .json)",
         type=["csv", "json"],
     )
     if uploaded is not None:
-        if uploaded.name.endswith(".csv"):
-            df_raw = enrich_business_metrics(pd.read_csv(uploaded))
-        else:
-            df_raw = enrich_business_metrics(pd.read_json(uploaded))
-        st.sidebar.success(f"Memuat: {uploaded.name}")
-    elif os.path.exists("katalog_produk_terabulen.csv"):
-        df_raw = enrich_business_metrics(pd.read_csv("katalog_produk_terabulen.csv"))
+        try:
+            if uploaded.name.lower().endswith(".csv"):
+                df_raw = enrich_business_metrics(pd.read_csv(uploaded))
+            else:
+                df_raw = enrich_business_metrics(pd.read_json(uploaded))
+            st.sidebar.success(f"Memuat: {uploaded.name}")
+        except Exception:
+            st.warning(
+                "Format file yang diunggah tidak sesuai skema katalog. "
+                "Pastikan kolom sesuai `kamus_data.md`.",
+                title="Gagal membaca file",
+            )
+            st.stop()
+    elif FALLBACK_CSV_PATH.exists():
+        df_raw = load_local_csv(str(FALLBACK_CSV_PATH))
         st.sidebar.info("Default: `katalog_produk_terabulen.csv` lokal.")
 
 if df_raw is None or df_raw.empty:
-    st.warning("Data belum tersedia. Pastikan `.env` terisi atau unggah file CSV/JSON.")
+    st.warning(
+        "Data belum tersedia. Pastikan kredensial Supabase sudah dikonfigurasi "
+        "di Secrets / `.env` atau unggah file CSV/JSON katalog.",
+        title="Data tidak tersedia",
+    )
     st.stop()
 
-st.sidebar.subheader("🔍 Filter Data")
+st.sidebar.subheader("Filter Data")
 semua_kategori = sorted(df_raw["name_cat"].dropna().unique().tolist())
 pilih_kategori = st.sidebar.multiselect(
     "Kategori Produk",
@@ -209,22 +322,29 @@ pilih_stok = st.sidebar.selectbox(
 )
 pilih_aktif = st.sidebar.selectbox(
     "Status Etalase Web",
-    ["Semua", "Aktif di Web", "Nonaktif (Foto Kosong)"],
+    ["Semua", "Aktif di Web", "Nonaktif (Ketengan / Foto Kosong)"],
 )
 
 df_filtered = df_raw[df_raw["name_cat"].isin(pilih_kategori)].copy()
 if pilih_stok != "Semua":
     df_filtered = df_filtered[df_filtered["status_stok"] == pilih_stok]
 if pilih_aktif == "Aktif di Web":
-    df_filtered = df_filtered[df_filtered["is_active"] == True]
-elif pilih_aktif == "Nonaktif (Foto Kosong)":
-    df_filtered = df_filtered[df_filtered["is_active"] == False]
+    df_filtered = df_filtered[df_filtered["is_active"]]
+elif pilih_aktif == "Nonaktif (Ketengan / Foto Kosong)":
+    df_filtered = df_filtered[~df_filtered["is_active"]]
 
 # === HEADER UTAMA ===
-st.title("📊 Dashboard Pemantau Bisnis — Grosir Tera Bulen")
+if EMBED_MODE:
+    st.subheader("📊 Dashboard Pemantau Bisnis — Grosir Tera Bulen")
+else:
+    st.title("📊 Dashboard Pemantau Bisnis — Grosir Tera Bulen")
+
 st.caption(
     "Analitik Penjualan Primer IPOS 4.0 (01/10/2026 – 30/11/2026 • 61 Hari) & Sinkronisasi Live Supabase"
 )
+
+if fallback_warning:
+    st.warning(fallback_warning, title="Mode Fallback Aktif")
 
 if df_filtered.empty:
     st.info("Tidak ada data yang cocok dengan kombinasi filter saat ini.")
@@ -293,7 +413,11 @@ with tab_ringkasan:
             plot_bgcolor="rgba(0,0,0,0)",
             xaxis=dict(showgrid=True, gridcolor="rgba(148,163,184,0.15)"),
         )
-        st.plotly_chart(fig_top, use_container_width=True)
+        st.plotly_chart(
+            fig_top,
+            width="stretch",
+            alt="Peringkat 10 produk dengan volume penjualan tertinggi dalam satuan unit",
+        )
 
     with col_r:
         st.subheader("📦 Proporsi Omset per Kategori")
@@ -320,7 +444,11 @@ with tab_ringkasan:
             paper_bgcolor="rgba(0,0,0,0)",
             legend=dict(orientation="h", yanchor="top", y=-0.05, xanchor="center", x=0.5),
         )
-        st.plotly_chart(fig_kat, use_container_width=True)
+        st.plotly_chart(
+            fig_kat,
+            width="stretch",
+            alt="Proporsi estimasi omset eceran berdasarkan kategori produk",
+        )
 
     st.subheader("🏪 Perbandingan Rata-rata Harga Eceran vs Grosir Warung")
     seg_chart_df = (
@@ -344,7 +472,11 @@ with tab_ringkasan:
         plot_bgcolor="rgba(0,0,0,0)",
         yaxis=dict(showgrid=True, gridcolor="rgba(148,163,184,0.15)"),
     )
-    st.plotly_chart(fig_seg, use_container_width=True)
+    st.plotly_chart(
+        fig_seg,
+        width="stretch",
+        alt="Perbandingan rata-rata harga eceran dan grosir warung pada setiap kategori produk",
+    )
 
 # --- TAB 2: PERINGATAN RESTOCK ---
 with tab_restock:
@@ -356,7 +488,8 @@ with tab_restock:
         st.success("Semua produk pada filter saat ini memiliki stok dalam batas aman.")
     else:
         st.error(
-            f"Terdapat **{len(kritis_df)} produk** yang perlu segera di-restock (stok tersisa <= 20 unit atau estimasi habis <= 7 hari)."
+            f"Terdapat **{len(kritis_df)} produk** yang perlu segera di-restock "
+            f"(stok tersisa <= {AMBANG_STOK_KRITIS} unit atau estimasi habis <= {AMBANG_HARI_HABIS_KRITIS} hari)."
         )
 
         col_k1, col_k2 = st.columns([1.4, 1])
@@ -373,8 +506,9 @@ with tab_restock:
                         "is_active",
                     ]
                 ],
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
+                alt="Daftar produk berstatus stok kritis beserta laju penjualan harian dan estimasi hari habis",
                 column_config={
                     "code": st.column_config.TextColumn("Kode"),
                     "name": st.column_config.TextColumn("Nama Produk"),
@@ -408,7 +542,10 @@ with tab_restock:
                 labels={"estimasi_hari_habis": "Estimasi Habis (Hari)", "name": ""},
             )
             fig_kritis.add_vline(
-                x=7, line_dash="dash", line_color="#f87171", annotation_text="Batas 7 Hari"
+                x=AMBANG_HARI_HABIS_KRITIS,
+                line_dash="dash",
+                line_color="#f87171",
+                annotation_text="Batas 7 Hari",
             )
             fig_kritis.update_traces(texttemplate="%{text:.1f} hr", textposition="outside")
             fig_kritis.update_layout(
@@ -418,10 +555,22 @@ with tab_restock:
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
             )
-            st.plotly_chart(fig_kritis, use_container_width=True)
+            st.plotly_chart(
+                fig_kritis,
+                width="stretch",
+                alt="Estimasi sisa hari sebelum stok habis untuk produk kritis dibandingkan ambang batas 7 hari",
+            )
 
 # --- TAB 3: SEGMENTASI HARGA & KATALOG ---
 with tab_katalog:
+    pelanggaran_harga = int((~df_filtered["harga_valid"]).sum())
+    if pelanggaran_harga > 0:
+        st.warning(
+            f"Terdeteksi **{pelanggaran_harga} produk** melanggar aturan harga "
+            "`harga_warung <= harga_eceran`. Harap periksa kembali data katalog.",
+            title="Peringatan Validasi Harga",
+        )
+
     st.subheader("Ringkasan Margin Diskon Segmen Warung per Kategori")
     seg_table = (
         df_filtered.groupby("name_cat", as_index=False)
@@ -435,8 +584,9 @@ with tab_katalog:
     )
     st.dataframe(
         seg_table,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
+        alt="Ringkasan jumlah SKU, rata-rata harga eceran, harga warung, dan diskon warung per kategori",
         column_config={
             "name_cat": st.column_config.TextColumn("Kategori"),
             "jumlah_item": st.column_config.NumberColumn("Jumlah SKU", format="%d item"),
@@ -449,17 +599,18 @@ with tab_katalog:
     )
 
     st.divider()
-    col_head, col_dl = st.columns([3, 1])
+    col_head, col_dl = st.columns([3, 1], vertical_alignment="bottom")
     with col_head:
         st.subheader("Daftar Lengkap Katalog Produk")
     with col_dl:
         csv_export = df_filtered.to_csv(index=False).encode("utf-8")
         st.download_button(
-            label="⬇️ Unduh CSV Terfilter",
+            label="Unduh CSV Terfilter",
+            icon=":material/download:",
             data=csv_export,
             file_name="laporan_analitik_terabulen.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
         )
 
     st.dataframe(
@@ -478,8 +629,9 @@ with tab_katalog:
                 "is_active",
             ]
         ],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
+        alt="Tabel lengkap katalog produk terfilter berisi harga eceran, harga warung, stok, penjualan, dan status etalase",
         column_config={
             "code": st.column_config.TextColumn("Kode"),
             "name": st.column_config.TextColumn("Nama Produk"),

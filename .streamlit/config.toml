@@ -1,0 +1,30 @@
+[server]
+headless = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# "none" menyembunyikan detail exception & stack trace di browser (pengganti boolean false yang deprecated)
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#0284c7"
+backgroundColor = "#0f172a"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#f1f5f9"
+borderColor = "#334155"
+linkColor = "#38bdf8"
+font = "sans-serif"
+baseRadius = "8px"
+
+[theme.sidebar]
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#1e293b"
+textColor = "#f1f5f9"
+borderColor = "#334155"
+primaryColor = "#0284c7"
+linkColor = "#38bdf8"

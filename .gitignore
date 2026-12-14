@@ -1,5 +1,15 @@
+# Environment & Secrets (JANGAN PERNAH DI-COMMIT)
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual Environment
 .venv/
+venv/
+
+# Python & Jupyter Cache
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
 *.pyc
+.ipynb_checkpoints/
